@@ -1,0 +1,414 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>human.exe · UX 设计作品集</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:245vh;background:#1268fe;color:#101019;font:16px Arial,"PingFang SC",sans-serif;overscroll-behavior:none;scrollbar-width:none}::-webkit-scrollbar{display:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}button:focus-visible{outline:3px dotted #ffba22}#stage{position:fixed;inset:0;overflow:clip;background:linear-gradient(#215fed,#1377ff 75%,#57a1ff);isolation:isolate}#sky,#intro,#desk,#pc{position:absolute;inset:0;transform-origin:0 0}#sky{width:100%;height:100%;image-rendering:pixelated}#intro{color:white;font:bold clamp(14px,1.55vw,28px) monospace}.folder,.sprite{background-image:url(pc.webp)}.raised,button.gray,#bar,.win,#menu{background:#c0c0c0;box-shadow:inset 1px 1px #fff,inset -1px -1px #111,inset 2px 2px #ddd,inset -2px -2px #777}button.gray:active,.pressed{box-shadow:inset 2px 2px #444,inset -2px -2px white;background:#ccc}#go{display:flex;align-items:center;gap:.44em;color:#090909;font:bold clamp(18px,2.05vw,45px) monospace;padding:.42em .8em;border:3px outset #eee;filter:drop-shadow(4px 5px 0 #103582aa)}#go:hover{background:#eee}#go:active{transform:translate(3px,3px)}.folder{display:inline-block;width:1.48em;height:1.25em;background-position:5.1% 69.4%;background-size:2787% auto;clip-path:polygon(3% 100%,3% 18%,19% 0,44% 0,55% 14%,91% 14%,91% 37%,100% 37%,86% 100%)}#hint{position:absolute;left:0;bottom:6%;color:#080e49;font:bold clamp(14px,1.5vw,25px) monospace;text-shadow:1px 1px white;background:#dceaffcc;padding:.35em .6em}#brand:before,#hint:before{content:'';display:inline-block;width:3em;height:.9em;transform:skew(-28deg);margin-right:.7em;background:linear-gradient(90deg,#0037f1 20%,#d900d9 20% 40%,#fa184e 40% 60%,orange 60% 80%,#22cf4a 80%)}
+#pc{width:1672px;height:941px;pointer-events:none;clip-path:polygon(36% 80%,36.5% 78.2%,53% 73.9%,66% 76%,80% 75%,97% 76.2%,99.5% 78%,99.3% 96%,94% 100%,24% 100%,31% 91.5%,35.8% 91.5%)}#rig{position:absolute;inset:0;width:1672px;height:941px;pointer-events:none;transform-origin:0 0;will-change:transform}#monitor{position:absolute;left:674px;top:-95px;width:1003.2px;height:965.58px}
+#desk{background:#008080;color:black;font-size:clamp(14px,1.25vw,22px);opacity:0;pointer-events:none}#desk:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0120280b 2px 3px);z-index:99}#shortcuts{position:absolute;top:3%;left:1%;display:grid;gap:2vh}#shortcuts button{color:white;text-shadow:1px 1px #333;padding:6px}#shortcuts button:hover,.item:hover span{background:navy;color:white}.sprite{display:block;margin:0 auto .35em;image-rendering:pixelated;width:3em;height:3em;background-size:3344% auto}.monitor{background-position:52.4% 16%}.docs{background-position:52% 27%}.bin{background-position:51.9% 38%}
+.win{position:absolute;left:20%;top:17%;width:72%;padding:4px;box-shadow:inset 2px 2px white,inset -2px -2px #222,3px 4px #00333366}.title{display:flex;align-items:center;gap:3px;color:white;background:linear-gradient(90deg,navy,#165ec8);padding:4px;font-weight:bold;cursor:move;touch-action:none;user-select:none}.title strong{flex:1;padding:0 6px}.title button{color:black;width:1.55em;height:1.45em;padding:0}.tools{display:flex;gap:8px;padding:5px 0}.tools button:hover{background:navy;color:white}.panel{background:white;border:2px inset #eee;padding:4vh 1vw;display:flex;justify-content:space-around}.item{width:32%;padding:0;min-width:0}.item i{width:min(12vw,19vh);height:min(12vw,19vh);background-size:1337.6% auto}.item span{display:inline-block;padding:4px;overflow-wrap:anywhere}.item:first-child span{background:navy;color:white}.status{margin-top:4px;border:1px inset #eee;padding:5px;font-size:.85em}#bar{position:absolute;bottom:0;left:0;width:100%;display:flex;align-items:center;gap:5px;padding:4px;height:48px;z-index:30}#bar button{height:100%;padding:0 12px;font-weight:bold}#time{margin-left:auto;border:2px inset #ddd;padding:6px}#menu{position:absolute;bottom:48px;left:2px;padding:5px;z-index:31}#menu button{display:block;text-align:left;width:100%;padding:12px 26px}#menu button:hover{background:navy;color:#fff}#detail{z-index:20;top:8%;left:27%;width:min(640px,66%)}#inside{background:white;padding:14px;line-height:1.65;border:2px inset #ddd}#inside img{width:100%;display:block;max-height:48vh;object-fit:contain}#inside p{margin:8px 0}#inside button{padding:8px 22px}#works.full{inset:0 0 48px!important;width:100%;display:flex;flex-direction:column}#works.full .panel{flex:1;align-items:flex-start}#works[hidden]{display:none}
+@media(max-aspect-ratio:1/1){#hint{bottom:2%;left:2%;font-size:12px;z-index:1}#shortcuts{display:flex;gap:0}.win,#detail{width:96%;left:2%;top:24%}#detail{top:15%}.item i{width:24vw;height:24vw}.tools{gap:0}#time{font-size:12px}#bar button{padding:0 7px}}
+#desk{overflow:clip;background:#007b7d}#desk:before{content:'';position:absolute;inset:0;box-shadow:inset 0 0 4vw #001721cc;background:radial-gradient(ellipse at 23% 4%,#fff9,transparent 6%),linear-gradient(127deg,#fff2,transparent 45%);pointer-events:none;z-index:98;opacity:var(--shine)}.item i{filter:contrast(1.23) brightness(1.07)}.item:last-child i{clip-path:polygon(0 0,100% 0,100% 86%,92% 86%,92% 100%,0 100%)}.monitor{clip-path:polygon(20% 5%,98% 4%,95% 58%,100% 79%,66% 100%,3% 100%,3% 74%,21% 60%)}.docs{clip-path:polygon(5% 12%,46% 12%,55% 24%,95% 24%,95% 98%,5% 98%)}.bin{clip-path:polygon(1% 1%,99% 1%,83% 93%,54% 100%,15% 93%)}#pc{height:941px}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:1.76/1){#pc{height:941px}}
+@media(min-aspect-ratio:1/1){#desk{font-size:clamp(15px,calc(1.4vw + 1vw * var(--zoom)),35px)}.item i{width:min(12vw,23vh);height:min(12vw,23vh)}#works{top:19%}#shortcuts{top:6%;gap:4vh}#bar{height:calc(48px + 22px * var(--zoom))}}
+</style><link rel="stylesheet" href="effects.css?v=bd0c2b19d2">
+<link rel="stylesheet" href="desktop.css?v=d8410fd1aa">
+<link rel="stylesheet" href="chat.css?v=fc7c55ccd0">
+<link rel="stylesheet" href="evening.css?v=262de6540b">
+<link rel="stylesheet" href="principles.css?v=ecf2bb410b">
+<div id="stage">
+<canvas id="sky"></canvas>
+<div id="intro">
+ <div id="brand"><canvas role="img" aria-label="UX Designer · 2019 — Present">UX DESIGNER · 2019 — PRESENT</canvas></div>
+ <div id="copy">
+  <h1 id="headline"><canvas role="img" aria-label="C:\&gt; human.exe">C:\&gt; human.exe</canvas></h1>
+  <div id="manifesto">
+   <div class="typeRow">当 AI 能创造无数种可能，</div>
+   <div class="typeRow">设计师的价值，在于知道<strong>什么值得创造</strong>。</div>
+  </div>
+  <div class="introActions">
+   <button id="go" class="gray"><i class="folder"></i>打开作品集 ↗</button>
+   <button id="hint">SCROLL TO ENTER ↓</button>
+  </div>
+ </div>
+</div>
+<div id="rig"><img id="pc" fetchpriority="high" src="pc.webp" alt=""><img id="monitor" fetchpriority="high" src="monitor.webp" alt="">
+<button id="power" aria-labelledby="powerLabel">
+<span class="powerCallout">
+<svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M7 0h2v8H7zM4 2h1v3H3v2H2v4h1v2h2v1h6v-1h2v-2h1V7h-1V5h-2V2h1v1h2v2h1v2h1v4h-1v2h-1v1h-2v1h-1v1H5v-1H4v-1H2v-1H1v-2H0V7h1V5h1V3h2z"/></svg>
+<span id="powerLabel">关闭显示器</span></span>
+</button></div>
+<section id="desk" class="studio" inert>
+<canvas id="tide" aria-hidden="true"></canvas>
+<canvas id="wallpaper" width="256" height="160" aria-hidden="true" hidden></canvas>
+<div id="shortcuts" role="group" aria-label="桌面快捷方式">
+<button data-action="computer"><i class="sprite monitor"></i>我的电脑</button>
+<button data-action="about"><i class="sprite docs"></i>关于我</button>
+<button data-action="show" aria-controls="works">
+ <svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+  <path fill="#10172c" d="M1 5h2V3h10v2h2v2h12v2h1v5h3v5h-1v4h-1v4H1z"/>
+  <path fill="#1763ce" d="M2 6h2V4h8v2h2v2h12v1h1v6H7v4H6v4H5v2H2z"/>
+  <path fill="#95e3ff" d="M2 6h2V4h8v1H5v2H3v15H2z"/>
+  <path fill="#10172c" d="M5 10h4V6h16v3h2v7H8v6H5z"/>
+  <path fill="#fff" d="M6 11h4V7h14v3h2v5H7v3H6z"/>
+  <path fill="#87d6ff" d="M11 8h12v6H11z"/><path fill="#ffd33e" d="M19 9h3v3h-3z"/>
+  <path fill="#219255" d="M11 13h2v-2h2V9h2v2h2v2h2v1H11z"/>
+  <path fill="#43a8ff" d="M8 15h22v4h-1v4h-1v3H5v-3h1v-4h2z"/>
+  <path fill="#d3faff" d="M8 15h22v1H9v3H8v4H7v2H5v-2h1v-4h2z"/>
+  <path fill="#146ed9" d="M27 22h2v1h-1v3H6v-1h21z"/>
+ </svg>作品集
+</button>
+<button data-action="principle" aria-controls="credo">
+ <svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+  <path fill="#101329" d="M3 4h21v26H3zM6 1h3v5H6zm6 0h3v5h-3zm6 0h3v5h-3z"/>
+  <path fill="#41a3cc" d="M4 5h19v24H4z"/><path fill="#bce8fe" d="M5 6h17v22H5z"/>
+  <path fill="#ffffea" d="M4 5h18v20H4z"/><path fill="#8bade6" d="M6 10h12v1H6zm0 4h10v1H6zm0 4h7v1H6zm0 4h5v1H6z"/>
+  <path fill="#101329" d="M6 5h3v3H6zm6 0h3v3h-3zm6 0h3v3h-3z"/>
+  <path fill="#ccc" d="M7 2h1v4H7zm6 0h1v4h-1zm6 0h1v4h-1z"/>
+  <path fill="#101329" d="M25 4h3v2h2v2h1v3L19 23l-7 1 1-7z"/>
+  <path fill="#ffb016" d="m15 17 8-8 4 4-8 8z"/><path fill="#fff177" d="m15 17 8-8 2 2-8 8z"/>
+  <path fill="#fff3bc" d="M14 18h2v2h2v1h-3v-1h-1z"/><path fill="#f0485e" d="m24 8 2-2 4 4-2 2z"/>
+ </svg>设计信条
+</button>
+<button data-action="album" aria-controls="album">
+ <svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
+  <g transform="translate(2 2)">
+   <path fill="#12112e" d="M3 0h14v1h2v2h1v14h-1v2h-2v1H3v-1H1v-2H0V3h1V1h2z"/>
+   <path fill="#7243cb" d="M3 1h14v1h1v1h1v14h-2v2H3v-2H1V3h2z"/>
+   <path fill="#e23591" d="M1 6h18v11h-2v2H3v-2H1z"/><path fill="#ff714e" d="M1 11h18v6h-2v2H3v-2H1z"/><path fill="#ffd658" d="M1 15h10v4H3v-2H1z"/>
+   <rect x="4" y="4" width="12" height="12" rx="3" fill="none" stroke="white" stroke-width="1.6"/><circle cx="10" cy="10" r="3" fill="none" stroke="white" stroke-width="1.6"/><circle cx="14" cy="6" r="1" fill="white"/>
+  </g>
+ </svg>设计原则
+</button>
+<button id="openMusic" aria-controls="player">
+ <svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+  <path fill="#14132b" d="M9 3h9v1h3v2h2v2h2v3h1v9h-1v3h-2v2h-2v2h-3v1H9v-1H6v-2H4v-2H2v-3H1v-9h1V8h2V6h2V4h3z"/>
+  <path fill="#c3c6e9" d="M9 4h9v1h3v2h2v2h1v3h1v7h-1v3h-1v2h-2v2h-3v1H9v-1H6v-2H5v-2H3v-3H2v-7h1V9h2V7h2V5h2z"/>
+  <path fill="#faffff" d="M4 9l10 7-12-2v-2h1V9zM8 6h2V5h3v10zM13 17l3 9h-5z"/>
+  <path fill="#6af4ec" d="M2 15h12L4 22H3v-3H2z"/><path fill="#fb9dcc" d="m5 23 9-7-6 10H6v-2H5z"/>
+  <path fill="#9282db" d="M17 5h3v2h2l-9 8z"/><path fill="#fff68a" d="m3 19 10-3-8 7z"/>
+  <path fill="#46456a" d="M11 11h5v2h2v5h-2v2h-5v-2H9v-5h2z"/><path fill="#eff4ff" d="M11 13h5v5h-5z"/><path fill="#20404e" d="M12 14h3v3h-3z"/>
+  <path fill="#111332" d="M21 3h4v2h3v2h2v8h-2v2h-2v-5h-1v14h-2v2h-2v1h-7v-1h-2v-5h2v-2h2v-1h5z"/>
+  <path fill="#4166ff" d="M22 5h2v2h3v1h2v6h-1v-3h-2v-1h-2v15h-2v2h-7v-1h-1v-3h2v-1h6z"/>
+  <path fill="#a7ebff" d="M22 6h1v17h-6v1h-2v-1h1v-1h6z"/>
+ </svg>音乐
+</button>
+<button data-action="trash"><i class="sprite bin"></i>回收站</button><button data-action="gift" id="gift">
+<svg viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges">
+<path fill="#170c22" d="M4 2h6v2h4V2h6v5h3v7h-2v8H3v-8H1V7h3z"/>
+<path fill="#fa3658" d="M2 8h20v5H2zm2 6h16v7H4z"/>
+<path fill="#a80639" d="M4 14h16v1H4zm14 1h2v6H4v-1h14zm2-7h2v5h-2z"/>
+<path fill="#ff9399" d="M2 8h18v1H3v3H2zm2 7h1v5H4z"/>
+<path fill="#ffb000" d="M5 3h4v1h2v2h2V4h2V3h4v4H5zm5 5h4v5h-4zm0 6h4v7h-4z"/>
+<path fill="#fff982" d="M5 3h4v1H6v2H5zm10 0h4v1h-4zm-5 5h3v5h-3zm0 7h3v5h-3z"/>
+<path fill="#94133c" d="M7 5h2v1H7zm8 0h2v1h-2z"/>
+</svg>小礼物</button>
+<button id="offWork" aria-haspopup="dialog" title="下班.exe · 去海边坐一会儿">
+ <svg viewBox="0 0 36 32" shape-rendering="crispEdges" aria-hidden="true">
+  <path fill="#171638" d="M16 0h4v6h-4zM4 5h4v2h2v4H6V9H4zm24 0h4v4h-2v2h-4V7h2zM0 15h5v-2h3v-3h3V8h3V7h8v1h3v2h3v3h2v3h2v-1h4v5h-2v3h-3v3h-4v3h-6v2h-6v-2H9v-3H5v-3H2v-3H0z"/>
+  <path fill="#ffe45e" d="M17 1h2v4h-2zM5 6h2v2h2v2H7V8H5zm24 0h2v2h-2v2h-2V8h2zM1 16h4v2H1zm30 0h4v2h-4zM7 18v-3h2v-3h3v-2h3V9h6v1h3v2h3v3h2v3z"/>
+  <path fill="#fffcca" d="M10 15v-2h2v-2h4v-1h4v1h-4v1h-3v2h-2v1z"/>
+  <path fill="#ff9134" d="M8 16h20v2H8z"/><path fill="#ff5146" d="M7 18h22v1H7z"/>
+  <path fill="#70f7ff" d="M2 20h32v1H2zM5 23h24v1H5zM10 26h16v1H10zM16 29h4v1h-4z"/>
+  <path fill="#276cf4" d="M4 21h28v2H4zM7 24h22v2H7zM11 27h14v1H11z"/>
+  <path fill="#fff7bc" d="M13 20h11v1H13zm3 1h5v1h-5zm-2 2h6v1h-6zm3 2h5v1h-5zm-2 1h4v1h-4z"/>
+ </svg>
+ <span>下班.exe</span>
+</button>
+</div>
+<div id="works" class="win desktopObject"><div class="title"><strong><i class="folder"></i>作品集</strong><button class="gray" data-action="hide" aria-label="最小化">−</button><button class="gray" data-action="max" aria-label="最大化">□</button><button class="gray" data-action="hide" aria-label="关闭">×</button></div>
+<div id="workBody">
+<div class="tools"><button data-action="menu">文件(F)</button><button data-action="max">查看(V)</button><button data-action="about">关于(A)</button></div><div class="panel" id="entries">
+<button class="item" data-action="resume"><svg viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges">
+<path fill="#111" d="M5 1h17v2h2v2h2v2h2v23H5z"/><path fill="#aaa" d="M6 2h15v6h6v21H6z"/><path fill="white" d="M6 2h14v7h5v18H6z"/><path fill="#111" d="M20 2h1v6h6v1h-7zM9 20h14v1H9zm0 3h11v1H9zM18 12h5v1h-5zm0 3h5v1h-5z"/>
+<path fill="#82cbff" d="M8 6h9v12H8z"/><path fill="#151523" d="M10 8h1V7h3v1h1v5h-1v1h2v1h1v3H8v-3h1v-1h2v-1h-1z"/><path fill="#ffce91" d="M11 10h3v3h-3z"/><path fill="#143edb" d="M9 15h7v3H9z"/><path fill="#fff" d="M11 14h3v1h-1v2h-1v-2h-1z"/>
+</svg><span>个人简历</span></button>
+<button class="item" data-action="experience"><svg viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges">
+<path fill="#17151b" d="M10 8V5h2V3h8v2h2v3h6v1h2v2h1v15h-1v2H2v-2H1V10h1V8z"/>
+<path fill="#ae5d27" d="M12 5h8v3h-1V6h-6v2h-1zM3 10h26v16H3z"/>
+<path fill="white" d="M14 7h4v1h-4z"/>
+<path fill="#713317" d="M3 17h26v9H3z"/>
+<path fill="#bc6c31" d="M4 19h23v6H4z"/>
+<path fill="#e49345" d="M3 10h25v6H3z"/>
+<path fill="#ffca78" d="M3 10h25v1H4v5H3zm1 9h1v6H4z"/>
+<path fill="#391e13" d="M2 16h28v2H2zm4-6h3v16H6zm17 0h3v16h-3zM12 15h8v6h-8z"/>
+<path fill="#ffc833" d="M13 16h6v4h-6zM6 9h3v2H6zm17 0h3v2h-3z"/>
+<path fill="#fff4b0" d="M13 16h6v1h-5v2h-1z"/>
+<path fill="#17151b" d="M15 18h2v2h-2z"/>
+</svg><span>工作经验</span></button>
+<button class="item selected" data-action="projects"><svg viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges">
+<path fill="#151515" d="M1 6h2V4h10v2h2v1h12v2h1v5h3v5h-1v3h-1v3h-1v2H1z"/>
+<path fill="#eda327" d="M2 7h2V5h8v2h2v1h12v2h1v5H6v2H5v3H4v3H2z"/><path fill="#fff9a3" d="M3 7h10v1H3zM4 5h8v1H4z"/>
+<path fill="#111" d="M4 10h21v6H6v3H4z"/><path fill="#fff" d="M5 11h19v4H6v2H5z"/><path fill="#94bcff" d="M6 12h17v1H6z"/>
+<path fill="#ffda38" d="M7 15h23v3h-1v3h-1v3h-1v2H3v-2h1v-3h1v-3h1v-2h1z"/><path fill="#fffca3" d="M7 15h23v1H7zM6 16h1v3H6v3H5v3H4v-4h1v-3h1z"/><path fill="#dc8912" d="M4 25h23v1H4z"/>
+</svg><span>查看作品集</span></button></div>
+</div>
+<div class="status" id="entryStatus">3 个项目　·　单击打开</div></div>
+<aside id="credo" class="win desktopObject" aria-labelledby="credoTitle">
+ <div class="title"><strong id="credoTitle">设计信条　<span id="principleIndex">(1/3)</span></strong><button id="dismissPrinciple" class="gray" aria-label="关闭设计信条">×</button></div>
+ <div id="principles" aria-live="polite">
+  <p>做尽可能好的设计决定，<br>让产品与用户建立有意义的连接。</p>
+  <p hidden>设计的探索从不停步，<br>好的产品有逻辑可循。</p>
+  <p hidden>每一次点击都该有回应，<br>每一次选择都该有回头路。</p>
+ </div>
+ <div class="retroActions"><button id="confirmPrinciple" class="gray">确定</button><button id="nextPrinciple" class="gray">下一条</button></div>
+</aside>
+<section class="win desktopObject" id="album" aria-label="设计原则">
+ <header class="title">
+  <strong>设计原则.exe</strong>
+  <button class="gray" id="albumMin" aria-label="最小化设计原则">−</button>
+  <button class="gray" id="albumMax" aria-label="放大设计原则">□</button>
+  <button class="gray" id="albumClose" aria-label="关闭设计原则">×</button>
+ </header>
+ <div class="albumProfile">
+  <svg viewBox="0 0 48 48" aria-hidden="true" shape-rendering="crispEdges">
+   <path fill="#72acff" d="M0 0h48v48H0z"/><path fill="#fff" d="M0 11h5V8h6v3h5v4H0zm32 7h4v-4h5v-4h7v12H32zM0 30h48v9H0z"/>
+   <path fill="#83dd6b" d="M0 34h9v2h15v-3h12v-4h12v19H0z"/><path fill="#47a462" d="M0 40h11v2h21v-3h16v9H0z"/>
+   <path fill="#16162e" d="M13 7h22v2h2v27h-2v4H13v-4h-2V9h2z"/><path fill="#fff6cf" d="M13 10h22v24H13z"/><path fill="#cbbaa9" d="M31 10h4v24h-4zm-16 26h18v2H15z"/>
+   <path fill="#16162e" d="M15 12h17v15H15zm8 18h8v2h-8z"/><path fill="#9ffbed" d="M17 14h13v11H17z"/>
+   <path fill="#16162e" d="M19 16h2v3h-2zm7 0h2v3h-2zm-7 4h2v1h5v-1h2v2h-2v1h-5v-1h-2z"/><path fill="#ef5242" d="M15 30h3v2h-3z"/>
+  </svg>
+  <div><b>52</b>原则</div><div><b id="readTotal">0</b>已读</div><div><b id="starTotal">0</b>收藏</div>
+  <button class="gray" id="mixNote"><svg aria-hidden="true" viewBox="0 0 20 20"><g transform="rotate(-13 10 10)"><rect x="2" y="2" width="16" height="16" fill="#fff" stroke="currentColor" stroke-width="1.7" rx="3"/><path d="M5 5h2.6v2.6H5zm7.4 0H15v2.6h-2.6zm0 7.4H15V15h-2.6zm-7.4 0h2.6V15H5zm3.7-3.7h2.6v2.6H8.7z"/></g></svg>随机看一条</button>
+ </div>
+ <div id="albumFind" hidden><input type="search" id="noteQuery" aria-label="搜索设计原则" placeholder="搜索原则或关键词" maxlength="60" autocomplete="off"><button class="gray" id="clearQuery" aria-label="关闭搜索">×</button></div>
+ <div id="noteFeed" aria-label="设计原则图集" tabindex="0"></div>
+ <div id="albumTools" aria-label="图集工具">
+  <button class="gray" id="noteGrid" aria-label="图墙" title="图墙" aria-pressed="true"><svg viewBox="0 0 20 20"><path stroke="none" fill="currentColor" d="M2 2h4v4H2zm6 0h4v4H8zm6 0h4v4h-4zM2 8h4v4H2zm6 0h4v4H8zm6 0h4v4h-4zM2 14h4v4H2zm6 0h4v4H8zm6 0h4v4h-4z"/></svg></button>
+  <button class="gray" id="noteList" aria-label="列表" title="列表" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 4h1m4 0h9M3 10h1m4 0h9M3 16h1m4 0h9" stroke-width="2.2"/></svg></button>
+  <button class="gray" id="noteSearch" aria-label="搜索原则" title="搜索原则" aria-pressed="false"><svg viewBox="0 0 20 20"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5" stroke-width="3"/></svg></button>
+  <button class="gray" id="noteStars" aria-label="只看收藏" title="只看收藏" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M10 17C8 15 1.5 11 1.5 6.8A4.6 4.6 0 0 1 10 4.6a4.6 4.6 0 0 1 8.5 2.2C18.5 11 12 15 10 17Z"/></svg></button>
+ </div>
+ <button id="albumPeek" aria-label="打开 52 条设计原则"><span>52 条原则 ↗</span></button>
+</section>
+<section id="player" class="desktopObject" aria-label="JZ Music Player">
+ <header><strong><i aria-hidden="true"></i>JZ Music Player</strong>
+  <button id="minPlayer" class="gray" aria-label="最小化随身听">−</button>
+  <button id="sizePlayer" class="gray" aria-label="放大随身听">□</button>
+  <button id="closePlayer" class="gray" aria-label="关闭随身听">×</button>
+ </header>
+ <div class="playerBody">
+  <button id="disc" title="播放 / 暂停" aria-label="播放或暂停唱片"><i></i></button>
+  <div class="lcd"><div><span id="tune" aria-live="polite">01. SEA BREEZE</span><time id="elapsed">00:00</time></div>
+   <canvas id="levels" width="288" height="25" aria-hidden="true"></canvas>
+   <input id="seekTune" type="range" min="0" max="1000" value="0" aria-label="播放进度">
+  </div>
+  <div class="transport">
+   <button class="gray" id="prevTune" aria-label="上一首"><i></i></button>
+   <button class="gray" id="playTune" aria-label="播放"><i></i></button>
+   <button class="gray" id="nextTune" aria-label="下一首"><i></i></button>
+   <button class="gray" id="stopTune" aria-label="停止"><i></i></button>
+   <button id="quiet" aria-label="静音"><svg viewBox="0 0 24 20"><path d="M1 7h4l6-6v18l-6-6H1z"/><path d="M14 6q4 4 0 8m3-11q7 7 0 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+   <input type="range" id="volume" min="0" max="100" value="55" aria-label="音量">
+  </div>
+ </div>
+ <audio id="songs" preload="none"></audio>
+</section>
+<div id="detail" class="win" hidden><div class="title"><strong id="caption"></strong><button class="gray" data-action="close" aria-label="关闭预览">×</button></div><div id="inside"></div></div>
+<div id="bar">
+ <button class="gray" data-action="menu"><i class="flag"></i>开始</button>
+ <button class="gray" data-action="show"><i class="folder"></i>作品集</button>
+ <button class="gray" data-action="back"><svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 8 8 0l8 8h-2v7H2V8z"/><path fill="white" d="M3 8l5-5 5 5v6H3z"/><path fill="#268ed9" d="M1 8l7-7 7 7h-3L8 4 4 8zM6 9h4v5H6z"/></svg>返回首页</button>
+ <button id="launchSnake" class="gray"><svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#87c83a" stroke="#141721" d="M1 14v-2h7v-1H6V9H4V5h2V2h6v1h2v4H9L8 8l4 2v3h-2v1z"/><path d="M10 3h2v2h-2z"/><path fill="#ff3644" d="M13 6h3v1h-3z"/></svg>贪吃蛇</button>
+ <button id="restorePlayer" class="gray" hidden>♫ 随身听</button>
+ <div class="tray"><button id="speaker" aria-label="随身听" title="随身听"><svg viewBox="0 0 24 20"><path stroke="#15151b" fill="#ffd920" d="M1 7h4l6-6v18l-6-6H1z"/><path d="M14 6q4 4 0 8m3-11q7 7 0 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><span>中</span><span id="time"></span></div>
+</div>
+<div id="desktopMenu" popover="auto" class="gray"><button data-action="wall">桌面壁纸…</button><button data-action="principle">设计信条</button><button data-action="album">设计原则</button><button data-action="about">关于我</button></div>
+<div id="menu" hidden><button data-action="computer">我的电脑</button><button data-action="wall">桌面壁纸…</button><button data-action="principle">设计信条</button><button data-action="album">设计原则</button><button data-action="show">作品集</button><button data-action="about">关于我</button><button data-action="sunset">下班.exe</button><button data-action="back">返回首页</button></div>
+<dialog id="snakeWindow" aria-label="贪吃蛇">
+<div class="title"><strong>贪吃蛇.exe</strong><button class="gray" id="exitSnake">← 返回桌面</button></div>
+<button id="playSnake" aria-label="贪吃蛇，方向键开始，空格暂停，Esc 返回桌面"><canvas id="reel" width="320" height="224" aria-hidden="true"></canvas></button>
+</dialog>
+<canvas id="startup" width="480" height="360" aria-hidden="true" hidden></canvas><div id="scan"></div>
+<div id="crt" hidden>
+ <div class="signOff">
+  <svg viewBox="0 0 13 11" aria-hidden="true" shape-rendering="crispEdges">
+   <path fill="#fb4d63" d="M1 1h1V0h3v1h1v1h1V1h1V0h3v1h1v1h1v3h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V5H0V2h1z"/>
+   <path fill="#ffccbe" d="M2 2h2v1H3v1H2z"/>
+  </svg>
+  <p>感谢这一次有意义的连接。</p>
+
+ </div>
+</div>
+</section>
+<svg id="pointer" aria-hidden="true" hidden viewBox="0 0 16 22" shape-rendering="crispEdges"><path fill="white" stroke="#111" stroke-width="1.5" d="M1 1.5V17L5.5 13.5L9 21L12.5 19.5L9 12.5H15Z"/></svg></div>
+<script defer src="main.js?v=f438cb83d1"></script><dialog id="reader" aria-labelledby="readerName">
+<header><strong id="readerName"></strong><button class="gray" id="exitReader">× 关闭</button></header>
+<div class="readTools">
+<select aria-label="页面目录" id="jump"></select>
+<button class="gray" id="toCover" hidden>← 回到封面</button>
+<button class="gray" id="switchMode">读文字</button>
+<div id="zoomTools"><button class="gray" id="less" aria-label="缩小">−</button><button class="gray" id="fit" title="恢复适合宽度">100%</button><button class="gray" id="more" aria-label="放大">＋</button></div>
+<button class="gray" id="toFilm" hidden>作品速览 ↓</button>
+<a href="output/pdf/portfolio.pdf?v=f6539aa587" download="UX设计作品集-2026-高清终版.pdf" class="gray" id="fullPDF">下载 PDF</a>
+<a class="gray" id="resumePDF" href="resume.pdf?v=c3f968e6f2" download="个人简历.pdf" hidden>下载简历</a>
+<a class="gray" id="experiencePDF" href="experience.pdf?v=0d73da5ef7" download="工作经验.pdf" hidden>下载工作经验</a>
+</div>
+<div class="readBody"><nav id="toc" aria-label="作品集目录">
+<div class="tocAuthor"><canvas width="56" height="64" id="tocPortrait" aria-hidden="true"></canvas>
+<div><strong>JZ / 98</strong><span>UX Designer</span></div></div>
+<div id="tocTree"></div>
+<div class="tocProgress">
+<label for="viewedMeter">已浏览作品 <b id="viewedCount"></b></label>
+<progress id="viewedMeter" value="0" max="8"></progress>
+</div>
+</nav>
+<div id="paper" tabindex="0" aria-label="正文">
+<img id="pageImage" alt="" decoding="async">
+<section id="agentCase" aria-label="Agent Workspace" hidden></section>
+<section id="museumCase" aria-label="边逛边聊 · 博物馆看展 App" hidden></section>
+<section id="chatCase" aria-label="Delight Chat 对话组件库" hidden></section>
+<section id="contactSheet" aria-label="作品速览" hidden>
+<div class="filmHeader"><strong>作品速览</strong><span></span><small>SELECTED WORKS</small></div>
+<div class="filmStrip">
+<button class="gray" id="filmPrev" aria-label="向前浏览作品缩略图" aria-controls="filmTrack">◀</button>
+<div id="filmTrack"></div>
+<button class="gray" id="filmNext" aria-label="向后浏览作品缩略图" aria-controls="filmTrack">▶</button>
+</div>
+</section>
+<article id="bio" hidden>
+<h1>个人简历</h1><strong>交互体验设计师（偏产品全链路） · 7 年工作经验</strong>
+<p>北京工商大学嘉华学院 · 视觉传达（数字媒体方向）<br>全日制本科 · 1996.01</p>
+<p>微信 / 电话　<a href="tel:13051332587">13051332587</a><br>邮箱　<a href="mailto:13051332587@163.com">13051332587@163.com</a></p>
+<h2>核心能力</h2>
+<ul><li>熟练运用 Auto Layout 和组件变体（Variants），构建高复用性的 UI 组件库。</li>
+<li>掌握 AI Coding 工具，能独立完成从设计方案到生产级代码的交付闭环。可快速搭建前端页面 Demo，将设计转化为可上线的生产级代码，完成本地部署、Git 仓库管理并推动上线，缩短设计、研发、评审之间的沟通链路。</li>
+<li>跨多个平台完成从 0 到 1 的设计体系建设，将产品、研发的协作效率纳入设计工作的考量范围。</li>
+<li>在资源紧张的环境下承接高密度需求，保障多平台业务迭代的连续性。</li>
+<li>从需求拆解到视觉落地再到上线维护，建立完整的个人交付闭环，减少中间环节的摩擦。</li></ul>
+</article>
+<article id="career" hidden>
+<h1>工作经验</h1>
+<h2>小红书产品体验设计部</h2>
+<strong>博彦科技 · UX / 交互设计 · 2024.7 至今</strong>
+<ul><li>负责小红书业务技术部引擎架构组平台的功能搭建流程、架构搭建与交互设计，确保系统的高效性和稳定性。</li>
+<li>设计并搭建基础组件库，运用亲密、对比、对齐等设计手段，优化用户注意力分配，尊重用户经验与习惯，降低学习成本。已设计 50 多个基础组件，减少重复设计与开发。</li>
+<li>为企业级应用设计系统，在业务场景中反复打磨，沉淀稳定、可复用的解决方案，提高设计和研发效率，降低沟通成本。</li>
+<li>提供工具和平台，降低创新成本，将验证过的优秀设计覆盖更多业务场景。</li>
+<li>具备基础的 Cursor 前端代码能力，支持前端开发与交互设计实现。</li></ul>
+<h2>阿里云智能运维事业部</h2>
+<strong>软通动力 · UED 设计 · 2021.6 – 2024.6</strong>
+<ul><li>负责阿里云云智能 GOC 全链路 UI 设计与官网、业务站点整体 UI 搭建，主导功能页面、活动页面、互动界面和开发专题页面设计，统一界面风格与体验规范，同时负责 UED 团队品牌 UI 体系建设与创意落地。</li>
+<li>深度参与云智能产品运营体系及品牌建设，通过 UI 界面优化、体验升级、设计规范统一，支撑业务体系化落地。</li>
+<li>结合业务战略规划界面设计方向，围绕业务场景输出 UI 方案，通过专题和创意页面传递业务价值，沉淀 UI 组件、设计资产与界面模板，搭建可复用的标准化设计体系。</li>
+<li>独立完成业务界面创意策划与全流程 UI 落地，结合业务数据和用户反馈优化页面布局与视觉呈现，迭代设计方案并保障上线质量。</li></ul>
+<h2>大童保险服务有限公司</h2>
+<strong>信息流设计 · 2019.6 – 2021.6</strong>
+<ul><li>负责百度、今日头条等主流渠道的信息流广告视觉设计，独立完成投放 Banner、营销海报、活动 H5 落地页全链路设计，结合投放规范优化点击率与转化效果。</li>
+<li>参与 B 端 APP 页面视觉设计与页面优化，搭建规范界面视觉，兼顾使用体验与业务展示需求。</li>
+<li>协同运营团队完成推文原创手绘、插图绘制与内容视觉美化。</li>
+<li>承接品牌全场景宣传物料设计，包括日常活动海报、线下易拉宝、抖音宣传图、品牌物料及 LOGO 延展设计，统一品牌视觉体系。</li></ul>
+</article></div></div>
+<footer><button class="gray" id="prevPage">← 上一页</button><span id="pageNumber" aria-live="polite"></span><button class="gray" id="nextPage">下一页 →</button></footer>
+</dialog>
+<script defer src="museum/layout.js?v=e5d70ed4d5"></script>
+<script defer src="reader.js?v=8f81a7354d"></script>
+<script defer src="lab.js?v=9157e2fd85"></script>
+<script defer src="chat.js?v=87ce707208"></script>
+<dialog id="properties" aria-labelledby="propTitle">
+<header><strong id="propTitle">系统属性</strong><button class="gray" aria-label="关闭系统属性" id="propClose">×</button></header>
+<div role="tablist" aria-label="系统属性分类">
+<button role="tab">系统信息</button><button role="tab">专业技能</button><button role="tab">脑内进程</button><button role="tab">建立连接</button>
+</div>
+<div class="propFrame">
+<section role="tabpanel">
+<div class="identity">
+<button id="changeFace" aria-pressed="false"><span id="photoFrame"><img loading="lazy" decoding="async" src="seaside.jpg" id="seaside" alt="海边的生活照"><canvas id="portrait" width="56" height="64" hidden aria-hidden="true"></canvas></span><small id="faceTip">进入像素世界</small></button>
+<div aria-live="polite"><small id="identityTag">JZ / 98</small><h2 id="identityName">关于我</h2><b id="identityRole">UX Designer</b><div id="level">7 年设计经验</div><p id="mood">你好，很高兴认识你！</p></div>
+</div><fieldset><legend id="configTitle">系统配置</legend>
+<dl id="identityConfig"></dl>
+</fieldset></section>
+<section role="tabpanel" hidden>
+<fieldset class="skillSet"><legend>专业技能 · 点击查看实践</legend>
+<div id="skills"></div>
+<div id="practice" aria-live="polite"><strong></strong><p></p></div>
+<div class="skillProgress"><small id="skillCount"></small><div class="meter"><i id="readMeter"></i></div></div>
+</fieldset>
+</section>
+
+<section role="tabpanel" hidden>
+<div class="brainMonitor"><div><b>脑内任务管理器</b><br><small>5 个进程 · 模拟运行中</small></div><canvas id="cpuGraph" width="160" height="40" aria-label="脑内活动模拟曲线"></canvas></div>
+<div id="brainList"><div class="brainRow"><span class="gray">进程名</span><span class="gray">CPU</span><span class="gray">状态</span></div></div>
+<div class="brainActions"><span id="thought" aria-live="polite"></span><button id="endTask" class="gray">结束进程</button></div>
+<dialog id="brainAlert" aria-labelledby="brainTitle" aria-describedby="brainMessage">
+<header><strong id="brainTitle"></strong><button class="gray" id="brainClose" aria-label="关闭进程提示">×</button></header>
+<div><b aria-hidden="true">!</b><p id="brainMessage"></p></div>
+<button class="gray" id="brainOK"></button>
+</dialog>
+</section>
+<section role="tabpanel" hidden>
+<fieldset><legend>通讯簿</legend>
+<h2>联系我</h2><p>想聊聊设计，或者这台电脑里的小彩蛋？</p>
+<label>微信<span><input readonly value="13051332587"><button class="gray">复制微信</button></span></label>
+<label>邮箱<span><input readonly value="13051332587@163.com"><button class="gray">复制邮箱</button></span></label>
+<p id="copyResult" role="status"></p>
+</fieldset>
+</section>
+</div>
+<footer><small>JZ / 98</small><button class="gray" id="propOK">确定</button></footer>
+</dialog>
+<dialog id="wallDialog" aria-labelledby="wallTitle">
+<header><strong id="wallTitle">显示属性 · 桌面壁纸</strong><button class="gray" id="wallClose" aria-label="关闭壁纸设置">×</button></header>
+<div class="propFrame"><div class="wallCRT"><canvas id="wallPreview" width="256" height="160" aria-label="壁纸预览"></canvas><b>JZ / 98</b></div>
+<fieldset><legend>海边的一天</legend><div id="wallChoices"></div></fieldset>
+<p id="wallStatus" aria-live="polite"></p>
+</div>
+<footer><button class="gray" id="wallCancel">取消</button><button class="gray" id="wallApply">应用到桌面</button></footer>
+</dialog>
+<script defer src="postcard.js?v=e2602e9dc6"></script>
+<script defer src="properties.js?v=ba508dd859"></script>
+<dialog id="explorer" aria-labelledby="driveTitle">
+<header><i class="sprite monitor" aria-hidden="true"></i><strong id="driveTitle">我的电脑</strong><button class="gray" id="driveClose" aria-label="关闭我的电脑">×</button></header>
+<div class="driveToolbar">
+<button id="driveBack" class="gray"><svg viewBox="0 0 18 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#122319" d="M8 0h2v5h7v6h-7v5H8L0 8z"/><path fill="#35b059" d="M9 1v5h7v4H9v5L2 8z"/><path fill="#99ee92" d="M9 2v2L4 9H3zm0 4h7v1H9z"/></svg>返回</button>
+<label for="drivePath">地址</label><select id="drivePath"></select>
+</div>
+<div id="driveBody" tabindex="-1"></div>
+<footer><span id="driveCount"></span><span id="driveInfo" role="status"></span></footer>
+</dialog>
+<div id="badgeToast" popover="manual" role="status" hidden></div>
+<script defer src="explorer.js?v=d230eba354"></script>
+<dialog id="leavePrompt" class="raised" aria-labelledby="leaveTitle" aria-describedby="leaveMessage">
+ <div class="title"><strong id="leaveTitle">系统提示</strong><button class="gray" id="leaveClose" aria-label="关闭系统提示">×</button></div>
+ <div class="inviteBody"><div id="sunIcon" aria-hidden="true"></div><p id="leaveMessage">今天已经很努力了。<br>要不要去海边坐一会儿？</p></div>
+ <div class="retroActions"><button id="leaveYes" class="gray" autofocus>去吹吹风</button><button id="leaveNo" class="gray">再忙一会</button></div>
+</dialog>
+<dialog id="evening" aria-labelledby="sunsetLine">
+ <canvas id="dusk" role="img" aria-label="晚霞下的海岸，帆船和海鸥从灯塔前经过"></canvas>
+ <p id="sunsetLine">设计之外，还有生活。</p>
+ <div class="shoreControls">
+  <button id="wavesToggle" class="gray" aria-pressed="true" aria-label="海浪声">
+   <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 5h4l5-4v14l-5-4H1z" fill="#ffcc21" stroke="#111"/><path class="audible" d="M13 5q3 3 0 6m2-9q6 6 0 12" fill="none" stroke="currentColor" stroke-width="1.8"/><path class="silent" stroke="#ac1723" stroke-width="2" d="m13 5 6 6m0-6-6 6"/></svg>
+  </button>
+  <button class="gray" id="leaveReturn" title="返回桌面 (Esc)" autofocus>← 返回桌面</button>
+ </div>
+ <audio id="waves" src="shore.wav" loop preload="none"></audio>
+</dialog>
+<script defer src="evening.js?v=4c81a2eb4c"></script>
+<dialog id="noteReader" aria-labelledby="noteName">
+ <div class="title"><strong>设计原则.exe</strong><button class="gray" id="exitNote" aria-label="关闭卡片" autofocus>×</button></div>
+ <div class="noteSpread">
+  <nav aria-label="设计原则翻页">
+   <button id="backToNotes" class="noteCircle" aria-label="返回图集" title="返回图集">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M9 16h14m-8-6-6 6 6 6"/></svg>
+   </button>
+   <strong class="noteLogo" aria-label="52 Design Principles">52</strong>
+   <div class="noteNumbers">
+    <button id="prevNoteCard" aria-label="上一条"></button>
+    <strong id="noteIndex"></strong>
+    <button id="nextNoteCard" aria-label="下一条"></button>
+   </div>
+   <button id="saveNote" class="noteCircle" aria-label="收藏" aria-pressed="false">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M16 23.5 9.4 17A4.7 4.7 0 0 1 16 10.4 4.7 4.7 0 0 1 22.6 17Z"/></svg>
+   </button>
+  </nav>
+  <article tabindex="0" aria-labelledby="noteName">
+   <div class="noteHeading" aria-live="polite"><h2 id="noteName"></h2><div id="noteEnglish" lang="en"></div></div>
+   <button id="notePicture" type="button"><img id="noteStill" alt=""><img id="noteMotion" hidden alt=""><span aria-hidden="true"></span></button>
+   <p id="noteIdea"></p>
+   <small id="noteSource">插图与资料来源　RPDC · 52 Design Principles</small>
+  </article>
+ </div>
+</dialog>
+<script defer src="principle-data.js?v=17ecf5550c"></script>
+<script defer src="principle-art.js?v=9b26fb4c7b"></script>
+<script defer src="principles.js?v=38f90e12df"></script>
+<script defer src="desktop.js?v=8f118c828f"></script>
+</html>

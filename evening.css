@@ -1,0 +1,187 @@
+/* The three desktop columns sit on one centered canvas, including on ultrawides. */
+#desk.studio{
+ --layout:min(100vw,189vh);
+ --gutter:calc((100vw - var(--layout)) / 2);
+ --shelf:clamp(38px,5.7vh,68px);
+ --type:clamp(13px,min(1.42vw,2.23vh),32px);
+ --workW:calc(var(--layout)*.535);
+ --workH:min(42vh,28.5vw);
+ --top:max(10vh,40vh - 20.5vw);
+ --noteW:calc(var(--layout)*.245);
+ --right:calc(var(--gutter) + var(--layout)*.044);
+ --deckW:min(29vw,45vh);
+ --deckOffset:4vh;
+ background:#007e80
+}
+.studio #works:not(.full){left:calc(var(--gutter) + var(--layout)*.152);top:calc(40vh - var(--workH)/2)}
+.studio #works .title{height:1.85em}
+.studio #works .title button{height:1.46em;width:1.5em}
+.studio #works .folder{background:none;width:1.1em;height:.73em;background-color:#ffdd48;border:1px solid #1b1814;box-shadow:inset 1px 1px #fffcb5,inset -1px -1px #de920c;clip-path:none;position:relative;margin-top:.12em}
+.studio #works .folder:before{content:'';position:absolute;left:-1px;top:-.26em;width:.52em;height:.23em;background:#ffca35;border:1px solid #211f18;border-bottom:none}
+.studio #entries svg{height:59%}
+.studio #entries .item{gap:4.5%}
+.studio #entryStatus{height:1.95em;line-height:1.8}
+/* Reserve the resting height of the CD player, even while it is minimized. */
+.studio #shortcuts{
+ --slots:9;left:calc(var(--gutter) + var(--layout)*.022);width:calc(var(--layout)*.1);
+ top:1.5vh;bottom:calc(var(--shelf) + var(--deckOffset) + var(--deckW)*171/560 + 1.3vh);
+ height:auto;gap:0;align-items:center;grid-template-rows:repeat(var(--slots),minmax(0,1fr));
+ font-size:clamp(10px,min(1.52vw,1.75vh),30px)
+}
+.studio #shortcuts button{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:.16em;padding:0 .28em;min-width:4.6em;height:100%;max-height:4.75em
+}
+.studio #shortcuts :is(.sprite,svg){display:block;margin:0;width:var(--icon);height:var(--icon);flex:none}
+.studio #shortcuts svg{filter:drop-shadow(2px 2px #00343477)}
+.studio #shortcuts button:focus-visible{background:navy;outline:1px dotted white;outline-offset:-1px}
+@media(aspect-ratio > 1/1){
+ .studio #shortcuts{container-type:size;--icon:min(2.9em,6.6cqh,calc(10.6cqh - 1.36em))}
+}
+.studio #player:not(.big){width:var(--deckW);left:calc(var(--gutter) + var(--layout)*.038);bottom:calc(var(--shelf) + var(--deckOffset))}
+.studio #player.big{left:3%;bottom:calc(var(--shelf) + 3vh)}
+.studio #tide{bottom:calc(var(--shelf) + 1.8vh)}
+.studio #menu button{padding:.43em 1.3em}
+#credo,#leavePrompt{background:#c6c6c6;border:0;padding:3px;color:#111;box-shadow:inset 1px 1px white,inset -1px -1px #111,inset 2px 2px #dedede,inset -2px -2px #797979,2px 2px #00343980}
+#credo{top:calc(var(--top) + 2.8vh);left:auto;right:var(--right);width:var(--noteW);font-size:calc(var(--noteW) / 19.6)}
+:is(#credo,#leavePrompt) .title{background:linear-gradient(90deg,#000889,#0034a5);height:1.86em;padding:.13em .18em}
+:is(#credo,#leavePrompt) .title button{height:1.5em;width:1.58em;line-height:1}
+#principleIndex{font-family:monospace;font-size:.94em}
+#principles{padding:1.35em 1em 1.45em;line-height:1.62}
+#principles p{margin:0}
+.retroActions{display:flex;justify-content:center;gap:1.42em;padding-bottom:1.15em}
+.retroActions button{position:relative;height:2.25em;min-width:6.45em}
+.retroActions button:first-child{outline:1px solid #161616;outline-offset:0}
+.retroActions button:first-child:after{content:'';position:absolute;pointer-events:none;inset:4px;border:1px dotted}
+:is(.retroActions,.shoreControls) button.gray:hover{background:#d6d6d6}
+:is(#credo,#leavePrompt,.shoreControls) button:focus-visible{outline:2px dotted #000086;outline-offset:-5px}
+@media(prefers-reduced-motion:no-preference){
+ #offWork:hover svg{animation:sundip 900ms steps(5) infinite alternate}
+ @keyframes sundip{to{transform:translateY(-.24em)}}
+}
+#leavePrompt{font:clamp(15px,1.24vw,21px)/1.56 Arial,"PingFang SC",sans-serif;width:min(23em,92vw);max-width:none}
+#leavePrompt::backdrop{background:#001b2e45}
+#leavePrompt .title{cursor:default}
+.inviteBody{display:flex;align-items:center;justify-content:center;gap:1.25em;padding:1.6em .4em}
+.inviteBody p{margin:0;line-height:1.75}
+#sunIcon svg{display:block;width:3.6em}
+#leavePrompt .retroActions{padding-bottom:1.25em}
+#leavePrompt .retroActions button{min-width:7em;height:2.4em}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:13/10){
+ #desk.studio{--workW:56vw;--type:clamp(12px,1.56vw,28px);--noteW:27vw;--right:2.4vw;--deckW:36vw}
+ .studio #works:not(.full){left:12.4%}
+ .studio #shortcuts{left:1.2%}
+}
+@media(min-aspect-ratio:1/1) and (max-height:540px){
+ #desk.studio{--type:clamp(10px,2.53vh,13px);--top:6vh;--shelf:31px;--deckW:50vh;--deckOffset:2.4vh}
+ .studio #bar button.gray:not(:first-child){min-width:0}
+ .studio #works .tools{height:1.6em}
+ .studio #entries .item{gap:1%}
+ .studio #entryStatus{font-size:10px}
+}
+@media(min-aspect-ratio:3/2) and (max-height:480px) and (min-width:640px){
+ .studio #shortcuts{
+  left:calc(var(--gutter) + var(--layout)*.003);width:calc(var(--layout)*.144);
+  grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(5,1fr);grid-auto-flow:column;--icon:min(2.8em,11cqh)
+ }
+}
+@media(max-aspect-ratio:1/1){
+ #desk.studio{
+  --shelf:clamp(38px,5vh,52px);--workW:94vw;--workH:min(62vw,32vh);
+  --type:clamp(13px,min(3.55vw,1.92vh),21px);--top:12vh;
+  --noteW:min(66vw,43vh);--deckW:min(73vw,41vh)
+ }
+ .studio #shortcuts{
+  --columns:9;--icon:min(2.65em,5vh);top:1vh;bottom:auto;left:2%;width:96%;height:9vh;
+  grid-template-columns:repeat(var(--columns),minmax(0,1fr));grid-template-rows:1fr;
+  font-size:min(var(--type),2.25vw)
+ }
+ .studio #shortcuts button{--row:0;min-width:0;width:100%;padding:0;max-height:none}
+ #shortcuts button:nth-child(6){--slot:5}
+ #shortcuts button:nth-child(7){--slot:6}
+ #shortcuts button:nth-child(8){--slot:7}
+ #shortcuts button:nth-child(9){--slot:8}
+ #desk.studio.unfolding #shortcuts button{
+  --col:calc(var(--slot) - var(--row)*var(--columns));
+  left:calc(5% * var(--crtView) + (2% + 96% * (var(--col) + .5) / var(--columns)) * var(--mobile));
+  top:calc((1.5% + 8% * var(--slot)) * var(--crtView) + (1% + var(--row)*7%) * var(--mobile));
+  width:auto;height:auto;font-size:calc(1.54vh * var(--crtView) + .92em * var(--mobile))
+ }
+ #desk.studio.unfolding #shortcuts :is(.sprite,svg){width:var(--icon);height:var(--icon)}
+ .studio #works:not(.full){left:3%;top:var(--top)}
+ #desk.studio.unfolding #works{
+  top:calc(var(--top)*var(--mobile) + 18%*var(--crtView));
+  height:calc(var(--workH)*var(--mobile) + 44%*var(--crtView))
+ }
+ .studio #works .tools{height:1.86em}
+ .studio #works .title button{height:1.56em;width:1.8em}
+ .studio #entries{padding-inline:1%}
+ .studio #entries .item{gap:2%}
+ .studio #tide{bottom:var(--shelf)}
+ .studio #player:not(.big){bottom:calc(var(--shelf) + 2.3vh);left:4%}
+ #credo{left:4%;top:calc(14.7vh + var(--workH));font-size:clamp(12px,calc(var(--noteW)/19.6),23px)}
+ #principles{padding:1em .72em}
+ .retroActions{padding-bottom:.88em}
+ .studio #bar button:not([hidden]){gap:.25em;padding:0 .47em}
+ #desk.studio.unfolding #credo{
+  left:calc(4% + 68% * var(--crtView));width:calc(var(--noteW)*var(--mobile) + 24% * var(--crtView));
+  top:calc((14.7vh + var(--workH))*var(--mobile) + 12% * var(--crtView));
+  font-size:calc(var(--noteW)/19.6*var(--mobile) + 1.51vh * var(--crtView))
+ }
+ #desk.studio.unfolding #player:not(.big){width:calc(var(--deckW) * var(--mobile) + 30% * var(--crtView))}
+}
+@media(max-aspect-ratio:1/1) and (max-width:700px){
+ /* Leave room for a second row of shortcuts. */
+ #desk.studio{--top:16vh}
+ .studio #shortcuts{
+  --columns:5;--icon:min(2.6em,4vh);grid-template-rows:repeat(2,1fr);height:14vh;
+  font-size:min(3.55vw,1.86vh)
+ }
+ .studio #shortcuts button:nth-child(n+6){--row:1}
+ .studio #works:not(.full){height:calc(var(--workH) - 4vh)}
+ #desk.studio.unfolding #works{height:calc((var(--workH) - 4vh)*var(--mobile) + 44%*var(--crtView))}
+}
+@media(max-width:365px) and (orientation:portrait){
+ #desk.studio{--noteW:68vw;--deckW:64vw}
+ #principles{padding:.75em .5em}
+ #credo{font-size:11px}
+ .studio #bar button:not([hidden]){padding:0 .28em}
+}
+/* Keep the live desktop mounted behind a transparent, focus-trapping dialog. */
+#evening{
+ position:fixed;inset:0;margin:0;padding:0;border:0;overflow:hidden;max-width:none;max-height:none;
+ width:100%;height:100%;background:transparent;color:#161626;overscroll-behavior:none;
+ user-select:none;touch-action:manipulation
+}
+#evening::backdrop{background:transparent}
+#dusk{position:absolute;inset:0;display:block;width:100%;height:100%;image-rendering:pixelated}
+#evening:after{content:'';pointer-events:none;position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 2px,#1b114007 2px 3px)}
+#sunsetLine{
+ position:absolute;inset:27% 0 auto;margin:0;text-align:center;
+ color:#fff9da;text-shadow:0 2px #884670,0 3px 12px #682b6166;
+ font:600 clamp(19px,min(3.1vw,5.1vh),62px)/1.55 "Songti SC","STSong","Noto Serif CJK SC",serif;
+ letter-spacing:.17em;padding-left:1em;white-space:nowrap
+}
+.shoreControls{position:absolute;bottom:max(env(safe-area-inset-bottom),4%);right:3%;display:flex;align-items:center;gap:.5em;z-index:1;font-size:clamp(14px,min(1.28vw,2.15vh),20px)}
+.shoreControls button.gray{height:2.6em;min-width:2.6em;padding:0 1em;filter:drop-shadow(2px 3px #17123e60);color:black}
+.shoreControls #wavesToggle{display:grid;place-items:center;padding:0}
+#wavesToggle svg{width:1.45em}
+#wavesToggle[aria-pressed=true] .silent,#wavesToggle[aria-pressed=false] .audible{display:none}
+@media(orientation:portrait){
+ #sunsetLine{top:30%;font-size:clamp(19px,5.4vw,36px)}
+ .shoreControls{right:5%;bottom:max(env(safe-area-inset-bottom),4.5%)}
+ .shoreControls button.gray{height:3em;min-width:3em}
+}
+@media(prefers-reduced-motion:no-preference){
+ .studio.atSea :is(.desktopObject,#detail){animation:toShelf .5s var(--stagger,0s) cubic-bezier(.48,0,.55,1) both;transform-origin:50% 100%}
+ .studio.atSea #credo{--stagger:.1s}
+ .studio.atSea #works{--stagger:.22s}
+ .studio.atSea :is(#bar,#tide,#shortcuts){animation:shoreFade .44s .35s reverse both}
+ #evening[open] #dusk{animation:shoreFade 1.13s .43s both}
+ #evening[open] .shoreControls{animation:shoreFade .42s .76s both}
+ #evening[open] #sunsetLine{animation:shoreWords 1.7s 1.45s both}
+ #evening[open].returning{transition:opacity .48s;opacity:0}
+ @keyframes toShelf{to{translate:0 var(--toShelf);scale:.065 .02;opacity:0}}
+ @keyframes shoreFade{from{opacity:0}to{opacity:1}}
+ @keyframes shoreWords{from{opacity:0;translate:0 .4em;letter-spacing:.24em}to{opacity:1;translate:0 0}}
+}

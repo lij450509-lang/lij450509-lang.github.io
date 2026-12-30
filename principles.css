@@ -1,0 +1,199 @@
+/* The gallery lines up with the quote box and ends just above the sailboat. */
+#album{
+ --albumY:calc(var(--top) + var(--noteW)*.59 + 5.1vh + 6px);
+ left:auto;right:var(--right);top:var(--albumY);width:var(--noteW);
+ height:min(calc(var(--noteW)*1.41),calc(90vh - var(--shelf) - var(--albumY)));
+ font:clamp(12px,calc(var(--noteW)/22),25px)/1.2 Arial,"PingFang SC",sans-serif;
+ color:#10101b;padding:3px;background:#c6c6c6;
+ box-shadow:inset 1px 1px white,inset -1px -1px #111,inset 2px 2px #dedede,inset -2px -2px #797979,3px 4px #00343980;
+}
+#album:not([hidden]){display:flex;flex-direction:column}
+#album [hidden]{display:none}
+#album .title,#noteReader .title{height:1.9em;flex:none;background:linear-gradient(90deg,#000889,#1559c2);padding:.13em .2em}
+#album .title strong{padding:0 .22em;display:flex;align-items:center;white-space:nowrap}
+#album .title button,#noteReader .title button{width:1.55em;height:1.46em;line-height:1}
+#album .albumProfile{
+ flex:none;display:grid;grid-template-columns:1.14fr repeat(3,1fr);
+ grid-template-rows:auto auto;gap:.34em .12em;align-items:center;
+ text-align:center;padding:.58em .74em .5em;
+ border-bottom:1px solid #727272;box-shadow:0 1px white;margin:0 .12em
+}
+.albumProfile>svg{grid-row:span 2;display:block;width:100%;max-width:4.7em;justify-self:center;aspect-ratio:1;border:1px solid #282835;outline:1px solid white;border-radius:50%;overflow:hidden}
+.albumProfile>div{font-size:.81em;line-height:1.22}
+.albumProfile b{display:block;font:bold 1.43em/1.15 Arial,sans-serif;font-variant-numeric:tabular-nums}
+#mixNote{grid-column:2/-1;display:flex;align-items:center;justify-content:center;gap:.46em;margin-left:.32em;padding:0;height:1.85em;font-size:.9em;font-weight:bold}
+#mixNote svg{width:1.23em;height:1.23em}
+#albumFind:not([hidden]){display:flex;gap:.25em;padding:.34em .25em 0;flex:none}
+#albumFind input{flex:1;min-width:0;font:inherit;font-size:.95em;padding:.16em .4em;border:2px inset #eee}
+#clearQuery{width:1.9em;font-weight:bold}
+#noteFeed{
+ --cols:3;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:1px;
+ position:relative;align-content:start;overflow:auto;overscroll-behavior:contain;
+ flex:1;min-height:0;border:2px inset #eee;margin:.39em .12em 0;
+ background:#c2c2c2;touch-action:pan-y;scrollbar-width:auto;
+}
+/* Fit whole rows to the space that remains after the toolbar and search. */
+#album:not(.full) #noteFeed:not(.textMode){container:albumGrid / size;scroll-snap-type:y proximity}
+#album:not(.full) #noteFeed:not(.textMode) .noteTile{height:calc((100cqh - 2px)/3);scroll-snap-align:start;grid-template-rows:minmax(0,1fr)}
+@container albumGrid (aspect-ratio > 1.38){
+ #album:not(.full) #noteFeed:not(.textMode) .noteTile{height:calc((100cqh - 1px)/2)}
+}
+@container albumGrid (aspect-ratio > 2.4){
+ #album:not(.full) #noteFeed:not(.textMode) .noteTile{height:100cqh}
+}
+#album:not(.full) #noteFeed:not(.textMode) .noteArt{aspect-ratio:auto;min-height:0}
+#album:not(.full) #noteFeed:not(.textMode) .noteArt img{height:87%;width:100%;top:-3%}
+#album:not(.full) #noteFeed:not(.textMode) .tileText{bottom:4%;font-size:clamp(10px,min(12.25cqw,5.1cqh),19px)}
+#noteFeed::-webkit-scrollbar{display:block;width:1em}
+#noteFeed::-webkit-scrollbar-track,#noteReader article::-webkit-scrollbar-track{background:repeating-conic-gradient(#c4c4c4 0 25%,white 0 50%) 0/2px 2px}
+#noteFeed::-webkit-scrollbar-thumb,#noteReader article::-webkit-scrollbar-thumb{background:#c3c3c3;box-shadow:inset 1px 1px #fff,inset -1px -1px #111,inset 2px 2px #ddd,inset -2px -2px #777;min-height:1.68em}
+#noteFeed::-webkit-scrollbar-button:vertical:single-button{display:block;height:1em;background-color:#c3c3c3;box-shadow:inset 1px 1px #fff,inset -1px -1px #111,inset 2px 2px #ddd,inset -2px -2px #777}
+#noteFeed::-webkit-scrollbar-button:vertical:decrement{background:linear-gradient(135deg,transparent 50%,#222 51%) 32% 46%/24% 31% no-repeat,linear-gradient(45deg,#222 50%,transparent 51%) 61% 46%/24% 31% no-repeat}
+#noteFeed::-webkit-scrollbar-button:vertical:increment{background:linear-gradient(45deg,transparent 50%,#222 51%) 32% 55%/24% 31% no-repeat,linear-gradient(135deg,#222 50%,transparent 51%) 61% 55%/24% 31% no-repeat}
+.noteTile{position:relative;display:grid;place-items:stretch;min-width:0;padding:0;color:#14152e;container-type:inline-size}
+.noteArt{position:relative;display:block;background:white;overflow:hidden}
+.noteArt img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.noteTile .noteArt{aspect-ratio:1.11}
+.noteTile .noteArt img{height:88%;top:-3%}
+.noteTile .tileText{display:block;position:absolute;bottom:5.5%;width:100%;font-size:clamp(10px,12.2cqw,19px);line-height:1.18;letter-spacing:-.03em}
+.noteTile .tileText span{display:none}
+.noteTile i{display:none;position:absolute;right:.16em;top:.08em;font-style:normal;color:#e8254b;text-shadow:-1px 0 #fff,0 1px #fff,1px 0 #fff,0 -1px #fff;font-size:1.12em}
+.noteTile.saved i{display:block}
+.noteTile.seen:not(.saved):after{content:'✓';color:#112656;font-size:.8em;position:absolute;top:.15em;right:.26em;font-weight:bold}
+#noteFeed .noteTile:hover,#noteFeed .noteTile:focus-visible{outline:2px solid navy;outline-offset:-2px;z-index:1}
+#noteFeed .noteTile:is(:hover,:focus-visible) .noteArt img{transform:scale(1.06)}
+#noteFeed.textMode{--cols:1;gap:1px;background:#aaa}
+.textMode .noteTile{grid-template-columns:3.5em 1fr;text-align:left;gap:.7em;align-items:center;background:#fff;padding:.36em}
+.textMode .noteTile .noteArt img{height:100%;top:0}
+.textMode .tileText{position:static;font-size:.93em;min-width:0;padding-right:.85em}
+.textMode .tileText span{display:block;font-size:.86em;color:#535363;margin-top:.18em}
+.noteEmpty{grid-column:1/-1;font-size:.95em;padding:1em;line-height:1.6}
+#albumTools{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:.2em .12em .1em;flex:none}
+#albumTools>*{display:grid;height:2.02em;place-items:center;padding:0;color:#17171e}
+#albumTools svg{display:block;width:1.14em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+#albumTools [aria-pressed=true]{background:#e4e4e4;box-shadow:inset 1px 1px #111,inset -1px -1px white,inset 2px 2px #777}
+#noteStars[aria-pressed=true] svg{fill:#fc4761}
+#albumTools button:hover,#mixNote:hover{background:#ddd}
+#album :is(a,button):focus-visible,#noteReader :is(a,button):focus-visible{outline:2px dotted navy;outline-offset:-4px}
+#albumPeek{display:none}
+#album.folded{height:auto}
+#album.folded>:not(header){display:none}
+#album.full{
+ left:0!important;top:0!important;right:auto!important;bottom:auto!important;
+ width:100%;height:calc(100% - var(--shelf));z-index:17!important;font-size:clamp(15px,1.65vh,24px);
+}
+#album.full .title{cursor:default}
+#album.full .albumProfile{width:min(100%,24em);align-self:center;border:0;box-shadow:none}
+#album.full #noteFeed:not(.textMode){grid-template-columns:repeat(auto-fill,minmax(min(31%,max(9em,12vw)),1fr))}
+#album.full #noteFeed.textMode{grid-template-columns:repeat(auto-fill,minmax(min(100%,22em),1fr))}
+#album.full :is(#albumTools,#albumFind){width:min(100%,38em);align-self:center}
+#album.full #albumTools>*{height:2.5em}
+@media(max-aspect-ratio:1/1),(max-height:500px){
+ #album:not(.full){height:auto}
+ #album:not(.full) :is(.albumProfile,#albumTools,#noteFeed,#albumFind,.title button){display:none}
+ #album:not(.full) .title{font-size:clamp(10px,calc(var(--noteW)*.046),16px);letter-spacing:-.03em}
+ #album:not(.full) .title strong{justify-content:center;padding:0}
+ #album:not(.full) #albumPeek{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;padding:2px 0 0}
+ #albumPeek .noteArt{aspect-ratio:1}
+ #albumPeek span:last-child{grid-column:1/-1;font-weight:bold;padding:.34em 0;font-size:clamp(10px,calc(var(--noteW)*.05),15px)}
+}
+@media(max-aspect-ratio:1/1){
+ #album:not(.full){top:calc(14.7vh + var(--workH));right:3.5vw;width:calc(89vw - var(--noteW));max-width:min(31vw,26vh)}
+ #album:not(.full) .title{font-size:clamp(10px,2.7vw,18px)}
+ #album:not(.full) #albumPeek .noteArt{aspect-ratio:1.14}
+ #album:not(.full) #albumPeek span:last-child{font-size:clamp(10px,2.7vw,17px)}
+ #album.full .title button{width:2em;height:1.85em}
+ #album.full .title{height:2.4em}
+ #desk.unfolding #album{width:calc(min(89vw - var(--noteW),31vw,26vh)*var(--mobile) + 23%*var(--crtView));right:4%;top:calc((14.7vh + var(--workH))*var(--mobile) + 45% * var(--crtView))}
+}
+@media(max-height:500px) and (min-aspect-ratio:1/1){
+ #album:not(.full){width:min(var(--noteW),30vh);right:calc(var(--right) + max(0px,var(--noteW) / 2 - 15vh))}
+ #album:not(.full) #albumPeek .noteArt{aspect-ratio:1.28}
+}
+/* RPDC reader. Keep the window chrome outside the white two-page spread. */
+#noteReader{
+ width:min(94vw,1580px);height:min(93dvh,67vw,1030px);max-width:none;max-height:none;
+ padding:4px;overflow:hidden;border:none;color:#191919;background:#c4c4c4;
+ box-shadow:inset 2px 2px white,inset -2px -2px #171719,5px 6px #00173777;
+ font:clamp(16px,1.12vw,24px)/1.4 Arial,"PingFang SC","Microsoft YaHei",sans-serif
+}
+#noteReader[open]{display:flex;flex-direction:column}
+#noteReader::backdrop{background:#0518199c}
+#noteReader .title{cursor:default}
+.noteSpread{
+ display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);
+ background:white;flex:1;min-height:0;margin-top:4px;border:2px inset #ddd
+}
+.noteSpread nav{
+ position:relative;container-type:inline-size;border-right:2px solid currentColor;
+ display:grid;align-items:center;min-width:0;--edge:2.6%
+}
+.noteLogo,.noteCircle{position:absolute;top:var(--edge)}
+.noteLogo{
+ left:50%;transform:translateX(-50%);display:grid;place-items:center;
+ font:900 clamp(25px,3.8cqw,36px)/1 Arial,sans-serif;letter-spacing:-.055em;
+ height:44px;font-variant-numeric:tabular-nums
+}
+.noteCircle{display:grid;place-items:center;width:44px;height:44px;padding:0;left:var(--edge)}
+.noteCircle svg{width:clamp(26px,3.6cqw,36px);fill:white;stroke:currentColor;stroke-width:1.9}
+.noteCircle:hover svg{fill:#e9e9e9}
+#saveNote{top:auto;bottom:var(--edge)}
+#saveNote path{fill:none}
+#saveNote[aria-pressed=true] path{fill:#de243d;stroke:#de243d}
+.noteNumbers{
+ display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;justify-items:center;
+ font:700 clamp(34px,5.5cqw,48px)/1 Arial,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums
+}
+#noteIndex{grid-column:2;grid-row:1;font-weight:inherit}
+.noteNumbers button{padding:.45em .5em;letter-spacing:inherit;color:#777}
+@supports (-webkit-text-stroke:1px black){
+ .noteNumbers button{color:white;-webkit-text-stroke:1px #888}
+}
+#prevNoteCard{justify-self:start}
+#nextNoteCard{justify-self:end}
+.noteNumbers button:is(:hover,:focus-visible){color:#191919;-webkit-text-stroke:0}
+#noteReader article{
+ min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;
+ container-type:size;padding:clamp(20px,1.5vw,32px) clamp(22px,1.85vw,40px);
+ scrollbar-width:thin;scrollbar-color:#b5b5b5 #fff
+}
+#noteReader article::-webkit-scrollbar{display:block;width:6px}
+#noteReader article::-webkit-scrollbar-thumb{background:#b5b5b5}
+#noteReader article:focus-visible{outline:1px dotted #777;outline-offset:-3px}
+#noteReader h2{margin:0;font-size:clamp(30px,5.7cqw,50px);font-weight:700;letter-spacing:-.025em;line-height:1.2}
+#noteEnglish{font:700 clamp(22px,4.7cqw,41px)/1.13 Arial,sans-serif;letter-spacing:-.035em;text-transform:uppercase;overflow-wrap:anywhere;margin-top:.27em}
+#notePicture{
+ display:block;position:relative;padding:0;margin:clamp(.25em,1.6cqh,1em) auto;
+ width:min(80cqw,max(55cqw,100cqh - 12em));aspect-ratio:1;cursor:pointer;
+}
+#notePicture img{display:block;width:100%;height:100%;object-fit:contain}
+#notePicture img[hidden]{display:none}
+#notePicture span{
+ display:grid;place-items:center;position:absolute;right:1%;bottom:1%;width:2.2em;height:2.2em;
+ border:1px solid;border-radius:50%;background:white;opacity:0;font:bold 14px/1 Arial,sans-serif
+}
+#notePicture:not(:disabled):is(:hover,:focus-visible) span,#notePicture:has(#noteMotion[hidden]):enabled span{opacity:1}
+#notePicture:disabled{cursor:default}
+#noteIdea{margin:0;font-size:clamp(17px,2.85cqw,24px);line-height:1.6;text-align:justify;overflow-wrap:anywhere}
+#noteSource{display:inline-block;font-size:clamp(13px,2.1cqw,17px);color:#555;margin:1.5em 0 .8em}
+@media(max-width:800px),(max-aspect-ratio:1/1){
+ #noteReader{width:96vw;height:94dvh;font-size:16px}
+ #noteReader .title{height:2.2em}
+ #noteReader .title button{width:2em;height:1.8em}
+ .noteSpread{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .noteSpread nav{border-right:none;border-bottom:1px solid currentColor;display:flex;justify-content:space-between;--edge:0;padding:0 4px}
+ .noteLogo{display:none}
+ .noteCircle{position:static}
+ .noteNumbers{width:min(68%,340px);font-size:clamp(23px,5.5cqw,30px)}
+ .noteNumbers button{padding:.44em .26em;min-width:44px}
+ #noteReader article{padding:1.25em 1em}
+ #noteReader h2{font-size:clamp(28px,7cqw,40px)}
+ #noteEnglish{font-size:clamp(19px,5.6cqw,32px)}
+ #notePicture{width:min(100%,max(50cqw,56cqh));margin:.5em auto}
+ #noteIdea{font-size:clamp(16px,3.2cqw,20px);line-height:1.7}
+}
+@media(max-height:500px) and (min-aspect-ratio:1/1){
+ #noteReader{height:96dvh}
+ #noteReader article{padding:1em}
+ #notePicture{width:min(75%,58dvh)}
+}
