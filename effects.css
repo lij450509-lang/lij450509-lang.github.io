@@ -240,18 +240,12 @@
  .filmFrame span{font-size:13px}
  .filmFrame small{font-size:12px;margin-right:4px}
 }
-#paper article{background:white;max-width:960px;margin:auto;padding:clamp(18px,4vw,64px);line-height:1.85;min-height:100%;user-select:text}
-#paper article h1{margin:0;font-size:30px}
-#paper article h2{font-size:20px;margin:1.5em 0 .4em;border-top:1px solid silver;padding-top:.6em}
-#paper article ul{padding-left:1.2em}
-#paper article li{margin:.6em 0}
 #jump{display:none}
 @media(max-width:1049px){
 #reader{width:100vw;height:100dvh;font-size:14px}
 #toc{display:none}.readBody{grid-template-columns:minmax(0,1fr)}
 #jump{display:block;max-width:100%;min-width:0;flex:1;font:inherit;height:32px;border:2px inset #eee;background:white;color:black}
 #reader .gray{padding:7px 8px}.readTools{flex-wrap:wrap}
-#paper article{font-size:16px}
 }
 @media(max-width:570px){#jump{flex-basis:100%}}
 #reader.single{width:min(96vw,145vh,1520px);height:min(95dvh,calc(54vw + 108px),965px);grid-template-rows:auto auto minmax(0,1fr)}

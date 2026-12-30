@@ -8,7 +8,8 @@
 #desk{overflow:clip;background:#007b7d}#desk:before{content:'';position:absolute;inset:0;box-shadow:inset 0 0 4vw #001721cc;background:radial-gradient(ellipse at 23% 4%,#fff9,transparent 6%),linear-gradient(127deg,#fff2,transparent 45%);pointer-events:none;z-index:98;opacity:var(--shine)}.item i{filter:contrast(1.23) brightness(1.07)}.item:last-child i{clip-path:polygon(0 0,100% 0,100% 86%,92% 86%,92% 100%,0 100%)}.monitor{clip-path:polygon(20% 5%,98% 4%,95% 58%,100% 79%,66% 100%,3% 100%,3% 74%,21% 60%)}.docs{clip-path:polygon(5% 12%,46% 12%,55% 24%,95% 24%,95% 98%,5% 98%)}.bin{clip-path:polygon(1% 1%,99% 1%,83% 93%,54% 100%,15% 93%)}#pc{height:941px}
 @media(min-aspect-ratio:1/1) and (max-aspect-ratio:1.76/1){#pc{height:941px}}
 @media(min-aspect-ratio:1/1){#desk{font-size:clamp(15px,calc(1.4vw + 1vw * var(--zoom)),35px)}.item i{width:min(12vw,23vh);height:min(12vw,23vh)}#works{top:19%}#shortcuts{top:6%;gap:4vh}#bar{height:calc(48px + 22px * var(--zoom))}}
-</style><link rel="stylesheet" href="effects.css?v=bd0c2b19d2">
+</style><link rel="stylesheet" href="effects.css?v=7d229fa3ba">
+<link rel="stylesheet" href="profiles.css?v=ca319b190d">
 <link rel="stylesheet" href="desktop.css?v=d8410fd1aa">
 <link rel="stylesheet" href="chat.css?v=fc7c55ccd0">
 <link rel="stylesheet" href="evening.css?v=262de6540b">
@@ -229,8 +230,29 @@
 </div>
 </section>
 <svg id="pointer" aria-hidden="true" hidden viewBox="0 0 16 22" shape-rendering="crispEdges"><path fill="white" stroke="#111" stroke-width="1.5" d="M1 1.5V17L5.5 13.5L9 21L12.5 19.5L9 12.5H15Z"/></svg></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+ <defs>
+  <g id="profileCoast" shape-rendering="crispEdges">
+   <path fill="#fff" opacity=".75" d="M0 12h7v-2h6V7h8V6h9v2h4v2h5v2h6v2H0zM122 7h6V5h4V3h9v2h6v2h5v2h-30zm31 11h7v-2h4v-3h6v-2h8v1h2v9h-27z"/>
+   <path fill="#fff" d="M115 11h17v1h-17zm32 11h25v1h-25zm-3 1h-3v-1h3z"/>
+   <path fill="#28477d" d="M146 17h2v1h2v1h2v-1h2v-1h2v1h-2v1h-2v1h-2v-1h-2v-1h-2zm12-4h2v1h2v-1h2v1h-2v1h-2v-1h-2z"/>
+   <path fill="#7292c5" opacity=".75" d="M82 47h5v-1h5v-1h5v-1h6v-1h5v1h6v1h4v1h6v1h5v1H82zm55 1v-2h9v-2h5v-1h6v1h6v-1h4v-2h5v-1h8v8z"/>
+   <path fill="#fff7bf" d="M158 33h1v15h-11v-2h2v-3h2v-3h2v-3h2v-2h2z"/>
+   <path fill="#fff" d="M161 28h1v4h1v3h2v3h1v3h2v3h1v3h-8z"/>
+   <path fill="#3273a0" d="M160 28h1v21h-1z"/><path fill="#ff664f" d="M155 28h5v3h-3v-1h-2z"/>
+   <path fill="#193868" d="M147 49h25v1h-2v1h-2v1h-17v-1h-2v-1h-2z"/>
+   <path fill="#fff" d="M150 49h17v1h-17zM2 53h11v1H2zm37-4h7v1h-7zm19 8h12v1H58zm10-5h6v1h-6zm12-1h11v1H80zm12 4h9v1h-9zm31-6h10v1h-10zm9 5h7v1h-7zm20-1h16v1h-16zm6 3h6v1h-6zm15-2h7v1h-7z"/>
+   <path fill="#e3ffff" opacity=".6" d="M12 57h17v1H12zm24-4h6v1h-6zm35 1h9v1h-9zm33-4h10v1h-10zm11 6h14v1h-14zm28-5h5v1h-5zm5 6h8v1h-8zm13 1h6v1h-6z"/>
+   <path fill="#fffbd7" d="M53 50h1v2h2v1h-2v2h-1v-2h-2v-1h2zm55 4h1v2h2v1h-2v2h-1v-2h-2v-1h2zm29-7h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/>
+  </g>
+ </defs>
+</svg>
 <script defer src="main.js?v=f438cb83d1"></script><dialog id="reader" aria-labelledby="readerName">
-<header><strong id="readerName"></strong><button class="gray" id="exitReader">× 关闭</button></header>
+<header><strong id="readerName"></strong><strong id="profileName">个人档案</strong><button class="gray" id="exitReader" aria-label="关闭">×<span> 关闭</span></button></header>
+<nav id="profileNav" aria-label="个人档案">
+ <button type="button" data-file="resume">个人简历</button>
+ <button type="button" data-file="experience">工作经验</button>
+</nav>
 <div class="readTools">
 <select aria-label="页面目录" id="jump"></select>
 <button class="gray" id="toCover" hidden>← 回到封面</button>
@@ -263,43 +285,114 @@
 <button class="gray" id="filmNext" aria-label="向后浏览作品缩略图" aria-controls="filmTrack">▶</button>
 </div>
 </section>
-<article id="bio" hidden>
-<h1>个人简历</h1><strong>交互体验设计师（偏产品全链路） · 7 年工作经验</strong>
-<p>北京工商大学嘉华学院 · 视觉传达（数字媒体方向）<br>全日制本科 · 1996.01</p>
-<p>微信 / 电话　<a href="tel:13051332587">13051332587</a><br>邮箱　<a href="mailto:13051332587@163.com">13051332587@163.com</a></p>
-<h2>核心能力</h2>
-<ul><li>熟练运用 Auto Layout 和组件变体（Variants），构建高复用性的 UI 组件库。</li>
-<li>掌握 AI Coding 工具，能独立完成从设计方案到生产级代码的交付闭环。可快速搭建前端页面 Demo，将设计转化为可上线的生产级代码，完成本地部署、Git 仓库管理并推动上线，缩短设计、研发、评审之间的沟通链路。</li>
-<li>跨多个平台完成从 0 到 1 的设计体系建设，将产品、研发的协作效率纳入设计工作的考量范围。</li>
-<li>在资源紧张的环境下承接高密度需求，保障多平台业务迭代的连续性。</li>
-<li>从需求拆解到视觉落地再到上线维护，建立完整的个人交付闭环，减少中间环节的摩擦。</li></ul>
+<article id="bio" class="profileSheet" aria-label="个人简历" hidden>
+ <div class="profileSky">
+  <svg class="profileSea" viewBox="0 0 180 60" preserveAspectRatio="none" aria-hidden="true"><use href="#profileCoast"/></svg>
+  <canvas id="profilePortrait" width="56" height="64" aria-hidden="true"></canvas>
+  <div><h1>交互体验设计师</h1><p>产品全链路 · 7 年工作经验</p></div>
+ </div>
+ <div class="profileContent">
+  <dl class="profileFacts">
+   <div><dt>毕业院校</dt><dd>北京工商大学嘉华学院</dd></div>
+   <div><dt>专业方向</dt><dd>视觉传达（数字媒体方向）</dd></div>
+   <div class="degree"><dt>学历</dt><dd>全日制本科</dd><dt>出生年月</dt><dd>1996.01</dd></div>
+   <div><dt>微信 / 电话</dt><dd><a href="tel:13051332587">13051332587</a></dd></div>
+   <div><dt>电子邮箱</dt><dd><a href="mailto:13051332587@163.com">13051332587@163.com</a></dd></div>
+  </dl>
+  <h2>核心能力</h2>
+  <ul class="profileSkills">
+   <li>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+     <path d="M6 1h12v1h2v2h1v4h-2v1h1v1h1v4h-1v1h-1v1h-5v5h-1v1h-2v1H6v-1H4v-2H3v-4h1v-1h1v-1H4v-1H3v-3h1V9h1V8H4V7H3V4h1V2h2z"/>
+     <path fill="#ff6435" d="M6 2h5v6H6V7H5V6H4V4h1V3h1z"/>
+     <path fill="#ff918b" d="M12 2h6v1h1v1h1v2h-1v1h-1v1h-6z"/>
+     <path fill="#ab73ff" d="M6 9h5v5H6v-1H5v-3h1z"/>
+     <path fill="#3bd2ff" d="M14 9h4v1h1v1h1v2h-1v1h-1v1h-4v-1h-1v-1h-1v-2h1v-1h1z"/>
+     <path fill="#10d3a1" d="M6 15h6v5h-1v1h-1v1H7v-1H5v-1H4v-3h1v-1h1z"/>
+    </svg>
+    <div><h3>Figma 组件设计</h3><p>用自动布局（Auto Layout）和组件变体（Variants）搭建可复用的 UI 组件库。</p></div>
+   </li>
+   <li>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+     <path d="M1 3h22v18H1z"/><path fill="#c0c0c0" d="M2 4h20v16H2z"/><path fill="#3159cf" d="M2 4h20v3H2z"/><path fill="#fff" d="M19 5h2v1h-2z"/><path d="M3 8h18v11H3z"/><path fill="#8cfaac" d="M5 10h2v1h1v1h1v1h1v1H9v1H8v1H7v1H5v-2h2v-3H5zm6 5h6v2h-6z"/>
+    </svg>
+    <div><h3>AI 辅助开发</h3><p>用 AI Coding 搭建交互原型，独立完成前端开发、本地部署、Git 版本管理和上线。</p></div>
+   </li>
+   <li>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+     <path d="M1 2h10v9H1zm12 0h10v9H13zM1 13h10v9H1zm12 0h10v9H13z"/>
+     <path fill="#77bcff" d="M2 3h8v7H2z"/><path fill="#ffcb44" d="M14 3h8v7h-8z"/><path fill="#ff9286" d="M2 14h8v7H2z"/><path fill="#80dab9" d="M14 14h8v7h-8z"/>
+     <path fill="white" d="M3 4h5v1H4v3H3zm12 0h5v1h-4v3h-1zM3 15h5v1H4v3H3zm12 0h5v1h-4v3h-1z"/>
+    </svg>
+    <div><h3>设计体系建设</h3><p>为多个平台从 0 到 1 建立设计体系，让产品、设计和研发沿用同一套规范。</p></div>
+   </li>
+   <li>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+     <path d="M1 2h17v15H1z"/><path fill="#fff" d="M2 3h15v13H2z"/><path fill="#335ce5" d="M2 3h15v3H2z"/><path d="M6 7h17v15H6z"/><path fill="#fff" d="M7 8h15v13H7z"/><path fill="#6cc8ff" d="M7 8h15v3H7z"/><path fill="#536476" d="M9 13h11v1H9zm0 3h7v1H9z"/>
+    </svg>
+    <div><h3>多平台迭代</h3><p>在资源有限、需求密集时协调多平台的设计工作，保持业务持续迭代。</p></div>
+   </li>
+   <li>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+     <path d="M3 3h6V1h6v2h6v20H3z"/><path fill="#f4af57" d="M4 4h16v18H4z"/><path fill="#fff" d="M6 6h12v14H6z"/><path d="M8 3h8v4H8z"/><path fill="#c0c0c0" d="M9 4h6v2H9z"/><path fill="#148758" d="M7 12h2v2h2v-2h1v-1h1v-1h1V9h3v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H9v-1H8v-1H7z"/>
+    </svg>
+    <div><h3>全流程交付</h3><p>从拆解需求、交互与视觉设计到上线维护，全程跟进方案落地，减少交接中的信息损耗。</p></div>
+   </li>
+  </ul>
+ </div>
 </article>
-<article id="career" hidden>
-<h1>工作经验</h1>
-<h2>小红书产品体验设计部</h2>
-<strong>博彦科技 · UX / 交互设计 · 2024.7 至今</strong>
-<ul><li>负责小红书业务技术部引擎架构组平台的功能搭建流程、架构搭建与交互设计，确保系统的高效性和稳定性。</li>
+<article id="career" class="profileSheet" aria-label="工作经验" hidden>
+ <div class="profileSky">
+  <svg class="profileSea" viewBox="0 0 180 60" preserveAspectRatio="none" aria-hidden="true"><use href="#profileCoast"/></svg>
+  <div><h1>7 年设计经验</h1><p>2019.06 — 至今</p></div>
+ </div>
+ <div class="profileContent timeline">
+  <details>
+   <summary>
+    <span class="period">2024.07 — 至今</span>
+    <span class="expandJob"><span>展开</span><span>收起</span></span>
+    <strong>小红书产品体验设计部</strong>
+    <span class="jobRole">博彦科技 · UX / 交互设计</span>
+    <span class="jobIntro">为引擎架构组设计平台交互，搭建组件库，完成 50 多个基础组件的设计。</span>
+   </summary>
+   <ul><li>负责小红书业务技术部引擎架构组平台的功能搭建流程、架构搭建与交互设计，确保系统的高效性和稳定性。</li>
 <li>设计并搭建基础组件库，运用亲密、对比、对齐等设计手段，优化用户注意力分配，尊重用户经验与习惯，降低学习成本。已设计 50 多个基础组件，减少重复设计与开发。</li>
 <li>为企业级应用设计系统，在业务场景中反复打磨，沉淀稳定、可复用的解决方案，提高设计和研发效率，降低沟通成本。</li>
 <li>提供工具和平台，降低创新成本，将验证过的优秀设计覆盖更多业务场景。</li>
 <li>具备基础的 Cursor 前端代码能力，支持前端开发与交互设计实现。</li></ul>
-<h2>阿里云智能运维事业部</h2>
-<strong>软通动力 · UED 设计 · 2021.6 – 2024.6</strong>
-<ul><li>负责阿里云云智能 GOC 全链路 UI 设计与官网、业务站点整体 UI 搭建，主导功能页面、活动页面、互动界面和开发专题页面设计，统一界面风格与体验规范，同时负责 UED 团队品牌 UI 体系建设与创意落地。</li>
+  </details>
+  <details>
+   <summary>
+    <span class="period">2021.06 — 2024.06</span>
+    <span class="expandJob"><span>展开</span><span>收起</span></span>
+    <strong>阿里云智能运维事业部</strong>
+    <span class="jobRole">软通动力 · UED 设计</span>
+    <span class="jobIntro">负责云智能 GOC 全链路 UI 设计、官网搭建与 UED 团队品牌设计。</span>
+   </summary>
+   <ul><li>负责阿里云云智能 GOC 全链路 UI 设计与官网、业务站点整体 UI 搭建，主导功能页面、活动页面、互动界面和开发专题页面设计，统一界面风格与体验规范，同时负责 UED 团队品牌 UI 体系建设与创意落地。</li>
 <li>深度参与云智能产品运营体系及品牌建设，通过 UI 界面优化、体验升级、设计规范统一，支撑业务体系化落地。</li>
 <li>结合业务战略规划界面设计方向，围绕业务场景输出 UI 方案，通过专题和创意页面传递业务价值，沉淀 UI 组件、设计资产与界面模板，搭建可复用的标准化设计体系。</li>
 <li>独立完成业务界面创意策划与全流程 UI 落地，结合业务数据和用户反馈优化页面布局与视觉呈现，迭代设计方案并保障上线质量。</li></ul>
-<h2>大童保险服务有限公司</h2>
-<strong>信息流设计 · 2019.6 – 2021.6</strong>
-<ul><li>负责百度、今日头条等主流渠道的信息流广告视觉设计，独立完成投放 Banner、营销海报、活动 H5 落地页全链路设计，结合投放规范优化点击率与转化效果。</li>
+  </details>
+  <details>
+   <summary>
+    <span class="period">2019.06 — 2021.06</span>
+    <span class="expandJob"><span>展开</span><span>收起</span></span>
+    <strong>大童保险服务有限公司</strong>
+    <span class="jobRole">信息流设计</span>
+    <span class="jobIntro">负责百度、今日头条等渠道的信息流广告、营销海报及 H5 落地页设计。</span>
+   </summary>
+   <ul><li>负责百度、今日头条等主流渠道的信息流广告视觉设计，独立完成投放 Banner、营销海报、活动 H5 落地页全链路设计，结合投放规范优化点击率与转化效果。</li>
 <li>参与 B 端 APP 页面视觉设计与页面优化，搭建规范界面视觉，兼顾使用体验与业务展示需求。</li>
 <li>协同运营团队完成推文原创手绘、插图绘制与内容视觉美化。</li>
 <li>承接品牌全场景宣传物料设计，包括日常活动海报、线下易拉宝、抖音宣传图、品牌物料及 LOGO 延展设计，统一品牌视觉体系。</li></ul>
+  </details>
+ </div>
 </article></div></div>
 <footer><button class="gray" id="prevPage">← 上一页</button><span id="pageNumber" aria-live="polite"></span><button class="gray" id="nextPage">下一页 →</button></footer>
 </dialog>
 <script defer src="museum/layout.js?v=e5d70ed4d5"></script>
-<script defer src="reader.js?v=8f81a7354d"></script>
+<script defer src="reader.js?v=12a4bad29b"></script>
 <script defer src="lab.js?v=9157e2fd85"></script>
 <script defer src="chat.js?v=87ce707208"></script>
 <dialog id="properties" aria-labelledby="propTitle">
@@ -353,7 +446,7 @@
 <footer><button class="gray" id="wallCancel">取消</button><button class="gray" id="wallApply">应用到桌面</button></footer>
 </dialog>
 <script defer src="postcard.js?v=e2602e9dc6"></script>
-<script defer src="properties.js?v=ba508dd859"></script>
+<script defer src="properties.js?v=e3932513be"></script>
 <dialog id="explorer" aria-labelledby="driveTitle">
 <header><i class="sprite monitor" aria-hidden="true"></i><strong id="driveTitle">我的电脑</strong><button class="gray" id="driveClose" aria-label="关闭我的电脑">×</button></header>
 <div class="driveToolbar">
@@ -410,5 +503,5 @@
 <script defer src="principle-data.js?v=17ecf5550c"></script>
 <script defer src="principle-art.js?v=9b26fb4c7b"></script>
 <script defer src="principles.js?v=38f90e12df"></script>
-<script defer src="desktop.js?v=8f118c828f"></script>
+<script defer src="desktop.js?v=3375ab9993"></script>
 </html>

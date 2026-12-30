@@ -66,6 +66,30 @@ function layoutMuseum(){
 new ResizeObserver(layoutMuseum).observe(paper)
 let current=0,zoom=1,readingText=false
 const fileIcon=(kind)=>document.querySelector('#entries [data-action="'+kind+'"] svg').cloneNode(true)
+const profileTabs=[...$('profileNav').querySelectorAll('button')]
+const profileHashes=['#resume','#experience']
+const profileScroll=[0,0,0]
+$('profileName').prepend(fileIcon('projects'))
+$('career').querySelector('.profileSky div').before(fileIcon('experience'))
+$('bio').querySelector('h2').prepend(fileIcon('projects'))
+profileTabs.forEach((button,index)=>{
+ button.prepend(fileIcon(button.dataset.file))
+ button.onclick=()=>{
+  if(current===index+1)return
+  if(readingText)profileScroll[current]=paper.scrollTop
+  if(profileHashes.includes(location.hash))history.replaceState(null,'',profileHashes[index])
+  readPage(index+1)
+  if(readingText)paper.scrollTop=profileScroll[current]
+ }
+})
+// Bring newly revealed responsibilities into view even for the last job.
+for(const job of $('career').querySelectorAll('details')){
+ job.addEventListener('toggle',()=>{
+  if(!job.open||!job.offsetHeight)return
+  const offset=job.getBoundingClientRect().top-paper.getBoundingClientRect().top
+  if(offset>paper.clientHeight*.2)paper.scrollBy({top:offset-6,behavior:reduce.matches?'instant':'smooth'})
+ })
+}
 function imageFile(i){
  const f=document.createElementNS('http://www.w3.org/2000/svg','svg')
  f.setAttribute('viewBox','0 0 16 16')
@@ -167,6 +191,8 @@ function fitPage(next){
 }
 function displayMode(){
  const hasText=current===1||current===2
+ reader.classList.toggle('profilePage',hasText)
+ reader.classList.toggle('textPage',readingText)
  $('switchMode').hidden=!hasText
  $('switchMode').textContent=readingText?'看原稿':'读文字'
  const isChat=current===chatPage
@@ -191,14 +217,17 @@ function displayMode(){
 function openReader(singlePage=null,initialPage=0){
  reader.classList.toggle('single',singlePage!==null)
  $('fullPDF').hidden=singlePage!==null
- $('resumePDF').hidden=singlePage!==1
- $('experiencePDF').hidden=singlePage!==2
+ profileScroll.fill(0)
  readPage(singlePage??initialPage)
 }
 function readPage(i){
- if(reader.open&&reader.classList.contains('single'))return
+ const single=reader.classList.contains('single')
+ if(single&&i!==1&&i!==2)return
  if(i<0||i>=pages.length)return
  current=i
+ $('resumePDF').hidden=!single||i!==1
+ $('experiencePDF').hidden=!single||i!==2
+ profileTabs.forEach((button,index)=>button.setAttribute('aria-pressed',String(i===index+1)))
  if(!reader.open)reader.showModal()
  $('readerName').textContent=pages[i]
  jump.value=i
@@ -225,7 +254,12 @@ function readPage(i){
  displayMode()
  paper.focus({preventScroll:true})
 }
-$('switchMode').onclick=()=>{readingText=!readingText;displayMode()}
+$('switchMode').onclick=()=>{
+ if(readingText)profileScroll[current]=paper.scrollTop
+ readingText=!readingText
+ displayMode()
+ if(readingText)paper.scrollTop=profileScroll[current]
+}
 $('prevPage').onclick=()=>readPage(current-1)
 $('nextPage').onclick=()=>readPage(current+1)
 $('exitReader').onclick=()=>reader.close()
@@ -248,5 +282,5 @@ reader.addEventListener('close',()=>{
  if(reader.open)return
  pageImage.removeAttribute('src')
  chatStudy.display(false)
- if(['#delight','#lab','#museum'].includes(location.hash))history.replaceState(null,'','#desktop')
+ if(['#delight','#lab','#museum',...profileHashes].includes(location.hash))history.replaceState(null,'','#desktop')
 })

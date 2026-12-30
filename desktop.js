@@ -378,7 +378,7 @@
  // The normal URL retains the boot and zoom. A shared desktop preview
  // should land at the same final scroll position without another boot.
  function directPreview(){
-  if(!['#desktop','#delight','#lab','#museum'].includes(location.hash))return
+  if(!['#desktop','#delight','#lab','#museum',...profileHashes].includes(location.hash))return
   history.scrollRestoration='manual'
   skipStartup()
   scrollTo(0,document.documentElement.scrollHeight)
@@ -391,6 +391,7 @@
    chatStudy.show('lab')
   }
   if(location.hash==='#museum'&&!reader.open)openReader(null,museumPage)
+  if(profileHashes.includes(location.hash)&&!reader.open)openReader(profileHashes.indexOf(location.hash)+1)
  }
  addEventListener('hashchange',directPreview)
  addEventListener('pageshow',directPreview)

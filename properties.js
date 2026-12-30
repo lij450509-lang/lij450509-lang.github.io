@@ -82,6 +82,7 @@ function drawSeaside(target=face){
  star(8,24);star(45,35)
 }
 drawSeaside($('tocPortrait'))
+drawSeaside($('profilePortrait'))
 const identitySpecs=[
  [
   ['双核处理器','一核想「好看吗」，一核问「好用吗」'],
